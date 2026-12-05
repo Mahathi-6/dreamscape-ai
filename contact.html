@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="violet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — DreamScape AI</title>
+  <meta name="description" content="Contact the DreamScape AI studio. Questions about the journal, analytics, story studio, partnerships, press, or accessibility — a real human replies.">
+  <meta name="author" content="DreamScape AI">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="canonical" href="https://dreamscape.ai/contact.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DreamScape AI">
+  <meta property="og:title" content="Contact — DreamScape AI">
+  <meta property="og:description" content="Contact the DreamScape AI studio. Questions about the journal, analytics, story studio, partnerships, press, or accessibility — a real human replies.">
+  <meta property="og:url" content="https://dreamscape.ai/contact.html">
+  <meta property="og:image" content="https://dreamscape.ai/assets/images/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact — DreamScape AI">
+  <meta name="twitter:description" content="Contact the DreamScape AI studio. Questions about the journal, analytics, story studio, partnerships, press, or accessibility — a real human replies.">
+  <meta name="twitter:image" content="https://dreamscape.ai/assets/images/og-cover.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/icons/logo-mark.svg">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    /* Set appearance before paint to prevent a flash of the wrong theme. */
+    (function () {
+      try {
+        var theme = localStorage.getItem("dreamscape.theme") || "dark";
+        var accent = localStorage.getItem("dreamscape.accent") || "violet";
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+        document.documentElement.dataset.accent = accent;
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact — DreamScape AI",
+    "description": "Contact the DreamScape AI studio. Questions about the journal, analytics, story studio, partnerships, press, or accessibility — a real human replies.",
+    "url": "https://dreamscape.ai/contact.html",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "DreamScape AI",
+      "url": "https://dreamscape.ai/"
+    }
+  }
+  </script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Loading screen -->
+  <div class="loader" id="loader" role="status" aria-label="Entering DreamScape AI">
+    <div class="loader-inner">
+      <div class="loader-mark"><img src="assets/icons/logo-mark.svg" alt="" width="76" height="76"></div>
+      <p class="loader-word">DreamScape AI</p>
+      <div class="loader-bar"><span id="loaderBar"></span></div>
+      <p class="loader-count"><span id="loaderPct">0</span>% · entering the dreamscape</p>
+    </div>
+  </div>
+
+  <!-- Atmosphere -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+    <canvas id="starfield"></canvas>
+  </div>
+  <div class="pointer-glow" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="DreamScape AI — home">
+        <img class="brand-mark" src="assets/icons/logo-mark.svg" alt="" width="38" height="38">
+        <span class="brand-word">DreamScape <b>AI</b></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dream-journal.html">Journal</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="story-generator.html">Story Studio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-appearance-toggle aria-expanded="false" aria-controls="appearancePanel" aria-label="Customize appearance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.5-1.1 2.5-2.2 0-1.2-.9-2.1-2.1-2.1h-1.1a2 2 0 0 1 0-4h3.2A5.5 5.5 0 0 0 20 7.2C20 4.8 16.4 3 12 3Z"/><circle cx="7.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10" cy="7.2" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="7.2" r=".9" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="dream-journal.html">Start journaling</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile navigation -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="index.html">Home <span>01</span></a>
+      <a href="dream-journal.html">Dream Journal <span>02</span></a>
+      <a href="analytics.html">Analytics <span>03</span></a>
+      <a href="gallery.html">Gallery <span>04</span></a>
+      <a href="story-generator.html">Story Studio <span>05</span></a>
+      <a href="about.html">About <span>06</span></a>
+      <a href="contact.html" aria-current="page">Contact <span>07</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a class="btn btn-primary" href="dream-journal.html">Open your journal</a>
+      <p class="small muted">Private by design. Your dreams never leave this browser.</p>
+    </div>
+  </div>
+
+  <!-- Appearance panel -->
+  <div class="appearance-panel" id="appearancePanel" role="dialog" aria-label="Appearance settings">
+    <div class="appearance-row">
+      <h3>Theme</h3>
+      <div class="theme-options">
+        <button class="theme-option is-active" type="button" data-set-theme="dark" aria-pressed="true"><span class="swatch"></span>Midnight</button>
+        <button class="theme-option" type="button" data-set-theme="light" aria-pressed="false"><span class="swatch"></span>Lumen</button>
+      </div>
+    </div>
+    <div class="appearance-row">
+      <h3>Accent aura</h3>
+      <div class="accent-swatches">
+        <button class="accent-swatch is-active" type="button" data-set-accent="violet" aria-pressed="true" aria-label="Violet aura"></button>
+        <button class="accent-swatch" type="button" data-set-accent="ocean" aria-pressed="false" aria-label="Ocean aura"></button>
+        <button class="accent-swatch" type="button" data-set-accent="rose" aria-pressed="false" aria-label="Rose aura"></button>
+        <button class="accent-swatch" type="button" data-set-accent="jade" aria-pressed="false" aria-label="Jade aura"></button>
+      </div>
+    </div>
+    <p class="appearance-note">Preferences are saved to this browser. DreamScape remembers how you like to dream.</p>
+  </div>
+
+  <main id="main">
+    <!-- Page hero -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="shell page-hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          <span aria-current="page">Contact</span>
+        </nav>
+        <p class="eyebrow" data-reveal>Contact the studio</p>
+        <h1 class="page-title" id="page-title" data-reveal style="--delay:.06s">Tell us what you're <span class="serif">dreaming about</span>.</h1>
+        <p class="page-sub" data-reveal style="--delay:.12s">Questions, collaborations, accessibility feedback, or the strange thing that happened in a dream last night — we read everything, and a real human replies.</p>
+        <div class="page-meta" data-reveal style="--delay:.18s">
+          <span class="pill-live">Replies within two working days</span>
+          <span class="stat-pill">hello@dreamscape.ai</span>
+          <span class="stat-pill">Lisbon · Kyoto</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section-tight" aria-labelledby="contact-title">
+      <div class="shell">
+        <h2 class="sr-only" id="contact-title">Get in touch</h2>
+        <div class="contact-grid">
+          <div class="contact-info" data-reveal="left">
+            <div class="info-card">
+              <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <div>
+                <h3>Email</h3>
+                <p><a href="mailto:hello@dreamscape.ai">hello@dreamscape.ai</a><br>For everything, including press.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12A7 7 0 0 0 5 10c0 5.9 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <div>
+                <h3>Studio</h3>
+                <p>Rua da Boavista 48<br>1200-068 Lisbon, Portugal</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <span class="info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div>
+                <h3>Support hours</h3>
+                <p>Monday–Friday · 09:00–18:00 WET<br>We answer in English, Portuguese, and French.</p>
+              </div>
+            </div>
+
+            <div class="contact-visual">
+              <div class="cv-top">
+                <span class="mono">Studio signal</span>
+                <span class="pill-live">Online</span>
+              </div>
+              <span class="pin" aria-hidden="true"></span>
+              <h3>The studio is awake. The dreams are asleep.</h3>
+              <p class="mono" style="margin-top:14px">38.7223° N · 9.1393° W</p>
+            </div>
+
+            <p class="contact-aside-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+              This form is a demonstration inside a static concept site. Nothing is transmitted or stored on a server — the confirmation is generated locally.
+            </p>
+          </div>
+
+          <form class="contact-form" id="contactForm" novalidate data-reveal="right">
+            <h2>Send a message</h2>
+            <p>Fields marked with <span class="req">*</span> are required. A real human reads every note.</p>
+
+            <div class="field">
+              <label for="contactName">Your name <span class="req">*</span></label>
+              <input class="input" id="contactName" name="name" type="text" autocomplete="name" placeholder="How should we call you?" required>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="contactEmail">Email address <span class="req">*</span></label>
+              <input class="input" id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@nightmail.com" required>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="contactSubject">What is this about? <span class="req">*</span></label>
+              <select class="select" id="contactSubject" name="subject" required>
+                <option value="">Choose a topic…</option>
+                <option value="General question">General question</option>
+                <option value="Journal or analytics">Journal or analytics</option>
+                <option value="Story studio">Story studio</option>
+                <option value="Partnership">Partnership</option>
+                <option value="Press">Press</option>
+                <option value="Accessibility">Accessibility feedback</option>
+              </select>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="field">
+              <label for="contactMessage">Your message <span class="req">*</span></label>
+              <textarea class="textarea" id="contactMessage" name="message" rows="6" maxlength="1000" placeholder="What is on your mind?" required></textarea>
+              <span class="field-error"></span>
+              <p class="modal-note" style="text-align:right"><span data-counter-for="contactMessage" id="contactMessageCount">0 / 1000</span></p>
+            </div>
+
+            <div class="field">
+              <label class="checkbox" for="contactConsent">
+                <input id="contactConsent" name="consent" type="checkbox" required>
+                <span>I understand this is a concept site and agree that my message may be used to improve the demonstration. No data leaves this browser. <span class="req">*</span></span>
+              </label>
+              <span class="field-error"></span>
+            </div>
+
+            <p class="small" id="contactStatus" role="status" aria-live="polite"></p>
+
+            <button class="btn btn-primary btn-block" id="contactSubmit" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              Send message
+            </button>
+          </form>
+
+          <div class="form-success" id="formSuccess" hidden>
+            <span class="success-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+            </span>
+            <h2 tabindex="-1">Thank you.</h2>
+            <p>Your message has been captured locally. In the full product, a real human would reply within two working days.</p>
+            <button class="btn btn-ghost" id="sendAnother" type="button">Send another message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="section-tight" id="support" aria-labelledby="support-title">
+      <div class="shell">
+        <div class="section-head center" data-reveal>
+          <p class="eyebrow">Before you write</p>
+          <h2 class="display-sm" id="support-title">A few answers that might <span class="serif text-gradient">save you a message</span>.</h2>
+        </div>
+        <div class="faq" data-stagger>
+          <div class="faq-item">
+            <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="support-a-1">Where are my dreams stored?
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="faq-a" id="support-a-1" aria-hidden="true" inert>
+              <div class="faq-a-inner"><p>In your browser's local storage, on this device only. There is no account and no server copy. Clearing your browser data will erase the journal, so export a JSON backup from the analytics page if you want to keep it.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="support-a-2">Can I use DreamScape on my phone?
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="faq-a" id="support-a-2" aria-hidden="true" inert>
+              <div class="faq-a-inner"><p>Yes. The entire site is responsive and touch-friendly, including the journal editor, filters, charts, gallery lightbox, and story studio. The custom cursor and pointer glow gracefully disable on touch devices.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="support-a-3">Does the story studio use an external AI service?
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="faq-a" id="support-a-3" aria-hidden="true" inert>
+              <div class="faq-a-inner"><p>No. This edition generates stories locally with a deterministic narrative engine — no API keys, no network calls, no data sent to a model provider. It is a demonstration of how a private creative tool could feel.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="support-a-4">How do I report an accessibility issue?
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="faq-a" id="support-a-4" aria-hidden="true" inert>
+              <div class="faq-a-inner"><p>Choose “Accessibility feedback” in the form above and describe what you encountered, including your browser and assistive technology if possible. We treat access issues as product bugs, not feature requests.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="DreamScape AI — home">
+            <img class="brand-mark" src="assets/icons/logo-mark.svg" alt="" width="38" height="38">
+            <span class="brand-word">DreamScape <b>AI</b></span>
+          </a>
+          <p>A private atelier for the night mind. Record, reveal, and reimagine the stories your sleep is already telling.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="DreamScape on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="DreamScape on X">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>
+            </a>
+            <a href="mailto:hello@dreamscape.ai" aria-label="Email DreamScape AI">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="dream-journal.html">Dream Journal</a></li>
+            <li><a href="analytics.html">Dream Analytics</a></li>
+            <li><a href="gallery.html">Dream Gallery</a></li>
+            <li><a href="story-generator.html">Story Studio</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">Our story</a></li>
+            <li><a href="about.html#recognition">Recognition</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html#support">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col newsletter">
+          <h3>Night dispatches</h3>
+          <p>One letter a month on dreams, memory, and the art of paying attention. No noise.</p>
+          <form class="newsletter-form" data-newsletter>
+            <label class="sr-only" for="newsletterEmail">Email address</label>
+            <input class="input" id="newsletterEmail" type="email" name="email" placeholder="you@nightmail.com" autocomplete="email" required>
+            <button class="btn btn-primary" type="submit" aria-label="Subscribe to night dispatches">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+          <p class="newsletter-note">Privacy first. Unsubscribe in one click.</p>
+        </div>
+      </div>
+      <div class="footer-giant" aria-hidden="true">DreamScape</div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> DreamScape AI. A concept from the near future.</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><span class="footer-signal"><i aria-hidden="true"></i>All systems dreaming</span></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <button class="to-top" type="button" data-to-top aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

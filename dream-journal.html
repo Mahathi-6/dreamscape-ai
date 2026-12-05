@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="violet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dream Journal — DreamScape AI</title>
+  <meta name="description" content="A private, local-first dream journal. Capture fragments, search by symbol, track lucidity, and keep every night worth remembering.">
+  <meta name="author" content="DreamScape AI">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="canonical" href="https://dreamscape.ai/dream-journal.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DreamScape AI">
+  <meta property="og:title" content="Dream Journal — DreamScape AI">
+  <meta property="og:description" content="A private, local-first dream journal. Capture fragments, search by symbol, track lucidity, and keep every night worth remembering.">
+  <meta property="og:url" content="https://dreamscape.ai/dream-journal.html">
+  <meta property="og:image" content="https://dreamscape.ai/assets/images/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dream Journal — DreamScape AI">
+  <meta name="twitter:description" content="A private, local-first dream journal. Capture fragments, search by symbol, track lucidity, and keep every night worth remembering.">
+  <meta name="twitter:image" content="https://dreamscape.ai/assets/images/og-cover.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/icons/logo-mark.svg">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    /* Set appearance before paint to prevent a flash of the wrong theme. */
+    (function () {
+      try {
+        var theme = localStorage.getItem("dreamscape.theme") || "dark";
+        var accent = localStorage.getItem("dreamscape.accent") || "violet";
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+        document.documentElement.dataset.accent = accent;
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Dream Journal — DreamScape AI",
+    "description": "A private, local-first dream journal. Capture fragments, search by symbol, track lucidity, and keep every night worth remembering.",
+    "url": "https://dreamscape.ai/dream-journal.html",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "DreamScape AI",
+      "url": "https://dreamscape.ai/"
+    }
+  }
+  </script>
+</head>
+<body data-page="journal">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Loading screen -->
+  <div class="loader" id="loader" role="status" aria-label="Entering DreamScape AI">
+    <div class="loader-inner">
+      <div class="loader-mark"><img src="assets/icons/logo-mark.svg" alt="" width="76" height="76"></div>
+      <p class="loader-word">DreamScape AI</p>
+      <div class="loader-bar"><span id="loaderBar"></span></div>
+      <p class="loader-count"><span id="loaderPct">0</span>% · entering the dreamscape</p>
+    </div>
+  </div>
+
+  <!-- Atmosphere -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+    <canvas id="starfield"></canvas>
+  </div>
+  <div class="pointer-glow" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="DreamScape AI — home">
+        <img class="brand-mark" src="assets/icons/logo-mark.svg" alt="" width="38" height="38">
+        <span class="brand-word">DreamScape <b>AI</b></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dream-journal.html" aria-current="page">Journal</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="story-generator.html">Story Studio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-appearance-toggle aria-expanded="false" aria-controls="appearancePanel" aria-label="Customize appearance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.5-1.1 2.5-2.2 0-1.2-.9-2.1-2.1-2.1h-1.1a2 2 0 0 1 0-4h3.2A5.5 5.5 0 0 0 20 7.2C20 4.8 16.4 3 12 3Z"/><circle cx="7.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10" cy="7.2" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="7.2" r=".9" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="dream-journal.html">Start journaling</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile navigation -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="index.html">Home <span>01</span></a>
+      <a href="dream-journal.html" aria-current="page">Dream Journal <span>02</span></a>
+      <a href="analytics.html">Analytics <span>03</span></a>
+      <a href="gallery.html">Gallery <span>04</span></a>
+      <a href="story-generator.html">Story Studio <span>05</span></a>
+      <a href="about.html">About <span>06</span></a>
+      <a href="contact.html">Contact <span>07</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a class="btn btn-primary" href="dream-journal.html">Open your journal</a>
+      <p class="small muted">Private by design. Your dreams never leave this browser.</p>
+    </div>
+  </div>
+
+  <!-- Appearance panel -->
+  <div class="appearance-panel" id="appearancePanel" role="dialog" aria-label="Appearance settings">
+    <div class="appearance-row">
+      <h3>Theme</h3>
+      <div class="theme-options">
+        <button class="theme-option is-active" type="button" data-set-theme="dark" aria-pressed="true"><span class="swatch"></span>Midnight</button>
+        <button class="theme-option" type="button" data-set-theme="light" aria-pressed="false"><span class="swatch"></span>Lumen</button>
+      </div>
+    </div>
+    <div class="appearance-row">
+      <h3>Accent aura</h3>
+      <div class="accent-swatches">
+        <button class="accent-swatch is-active" type="button" data-set-accent="violet" aria-pressed="true" aria-label="Violet aura"></button>
+        <button class="accent-swatch" type="button" data-set-accent="ocean" aria-pressed="false" aria-label="Ocean aura"></button>
+        <button class="accent-swatch" type="button" data-set-accent="rose" aria-pressed="false" aria-label="Rose aura"></button>
+        <button class="accent-swatch" type="button" data-set-accent="jade" aria-pressed="false" aria-label="Jade aura"></button>
+      </div>
+    </div>
+    <p class="appearance-note">Preferences are saved to this browser. DreamScape remembers how you like to dream.</p>
+  </div>
+
+  <main id="main">
+    <!-- Page hero -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="shell page-hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          <span aria-current="page">Dream Journal</span>
+        </nav>
+        <p class="eyebrow" data-reveal>Dream journal</p>
+        <h1 class="page-title" id="page-title" data-reveal style="--delay:.06s">A quiet place to keep <span class="serif">the night</span>.</h1>
+        <p class="page-sub" data-reveal style="--delay:.12s">Record what you remember before morning edits it. A colour, a feeling, a single impossible image — the journal holds fragments until they become a pattern.</p>
+        <div class="page-meta" data-reveal style="--delay:.18s">
+          <span class="pill-live">Saved on this device</span>
+          <span class="stat-pill">No account required</span>
+          <span class="stat-pill">Searchable archive</span>
+        </div>
+        <div class="page-actions" data-reveal style="--delay:.24s">
+          <button class="btn btn-primary btn-lg" type="button" data-new-dream>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Record a dream
+          </button>
+          <a class="btn btn-ghost btn-lg" href="analytics.html">Read the patterns</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Archive -->
+    <section class="journal-wrap" aria-labelledby="archive-title">
+      <div class="shell">
+        <h2 class="sr-only" id="archive-title">Your dream archive</h2>
+
+        <div class="journal-stats" data-reveal>
+          <span class="stat-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+            <strong id="statTotal">0</strong> dreams kept
+          </span>
+          <span class="stat-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+            <strong id="statWeek">0</strong> this week
+          </span>
+          <span class="stat-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+            <strong id="statLoved">0</strong> favourites
+          </span>
+          <span class="stat-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9Z"/></svg>
+            Lucidity <strong id="statAvg">0.0</strong> / 5
+          </span>
+        </div>
+
+        <div class="toolbar" role="search" aria-label="Find a dream" data-reveal>
+          <div class="searchbox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <label class="sr-only" for="dreamSearch">Search dreams</label>
+            <input class="input" id="dreamSearch" type="search" placeholder="Search dreams, symbols, or feelings…" autocomplete="off">
+          </div>
+          <label class="sr-only" for="dreamSort">Sort dreams</label>
+          <select class="select" id="dreamSort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="lucidity">Most lucid</option>
+            <option value="title">Title A–Z</option>
+          </select>
+          <button class="btn btn-primary btn-sm" type="button" data-new-dream>New dream</button>
+        </div>
+
+        <div class="filter-row" id="journalFilters" role="group" aria-label="Filter by category" data-reveal>
+          <button class="filter-chip" type="button" data-category="All" aria-pressed="true">All <span class="count" data-cat-count="All">0</span></button>
+          <button class="filter-chip" type="button" data-category="Lucid" aria-pressed="false">Lucid <span class="count" data-cat-count="Lucid">0</span></button>
+          <button class="filter-chip" type="button" data-category="Cosmic" aria-pressed="false">Cosmic <span class="count" data-cat-count="Cosmic">0</span></button>
+          <button class="filter-chip" type="button" data-category="Recurring" aria-pressed="false">Recurring <span class="count" data-cat-count="Recurring">0</span></button>
+          <button class="filter-chip" type="button" data-category="Surreal" aria-pressed="false">Surreal <span class="count" data-cat-count="Surreal">0</span></button>
+          <button class="filter-chip" type="button" data-category="Peaceful" aria-pressed="false">Peaceful <span class="count" data-cat-count="Peaceful">0</span></button>
+          <button class="filter-chip" type="button" data-category="Nightmare" aria-pressed="false">Nightmare <span class="count" data-cat-count="Nightmare">0</span></button>
+        </div>
+
+        <div class="results-line" data-reveal>
+          <p><strong id="resultsCount">0</strong> dreams in this view</p>
+          <p>Everything is stored privately in this browser.</p>
+        </div>
+
+        <div class="journal-grid" id="journalGrid" aria-live="polite"></div>
+
+        <!-- Morning ritual -->
+        <div class="section-head center" style="margin-top:clamp(48px,7vw,84px)" data-reveal>
+          <p class="eyebrow">The recall ritual</p>
+          <h2 class="display-sm">Three small habits that make the <span class="serif text-gradient">invisible</span> easier to catch.</h2>
+          <p class="lede">You do not need perfect recall. You need a low-friction way back to the edge of the dream.</p>
+        </div>
+        <div class="grid-3" data-stagger>
+          <article class="panel spotlight">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg>
+            </span>
+            <h3>Stay still for sixty seconds</h3>
+            <p>Before you move, before you check the time, let the last image sharpen. Movement is the fastest way to lose the thread.</p>
+          </article>
+          <article class="panel spotlight">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <h3>Write the strangest detail first</h3>
+            <p>Do not start at the beginning. Start with the image that does not belong — the wrong moon, the familiar house, the fox with your mother's voice.</p>
+          </article>
+          <article class="panel spotlight">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 3.5-4 3 2.5L20 7"/></svg>
+            </span>
+            <h3>Let the archive do the rest</h3>
+            <p>After a week, the analytics page begins to show what you cannot see from inside a single night: the symbols that keep returning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dream editor -->
+  <dialog class="modal" id="dreamDialog" aria-labelledby="dreamDialogTitle">
+    <form id="dreamForm" novalidate>
+      <div class="modal-head">
+        <div>
+          <h2 id="dreamDialogTitle">Record a new dream</h2>
+          <p>Fragments are welcome. The archive will find the pattern later.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-dialog aria-label="Close dream editor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="dreamId">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="dreamTitle">Dream title <span class="req">*</span></label>
+            <input class="input" id="dreamTitle" name="title" type="text" maxlength="80" placeholder="Name it before it dissolves" autocomplete="off" required>
+            <span class="field-error" id="dreamTitleError"></span>
+          </div>
+          <div class="field">
+            <label for="dreamDate">Night of <span class="req">*</span></label>
+            <input class="input" id="dreamDate" name="date" type="date" required>
+            <span class="field-error" id="dreamDateError"></span>
+          </div>
+          <div class="field">
+            <label for="dreamCategory">Category</label>
+            <select class="select" id="dreamCategory" name="category">
+              <option value="Lucid">Lucid</option>
+              <option value="Cosmic">Cosmic</option>
+              <option value="Recurring">Recurring</option>
+              <option value="Surreal">Surreal</option>
+              <option value="Peaceful">Peaceful</option>
+              <option value="Nightmare">Nightmare</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label for="dreamBody">What happened? <span class="req">*</span></label>
+            <textarea class="textarea" id="dreamBody" name="body" rows="7" minlength="20" maxlength="3000" placeholder="The ocean pulled back and revealed a library…" required></textarea>
+            <span class="field-error" id="dreamBodyError"></span>
+          </div>
+          <div class="field">
+            <label for="dreamTags">Symbols &amp; tags</label>
+            <input class="input" id="dreamTags" name="tags" type="text" placeholder="ocean, staircase, fox" autocomplete="off">
+            <p class="modal-note">Separate up to six symbols with commas.</p>
+          </div>
+          <div class="field">
+            <label for="dreamLucidity">Lucidity</label>
+            <div class="range-row">
+              <input class="range" id="dreamLucidity" name="lucidity" type="range" min="1" max="5" step="1" value="3">
+              <output class="range-out" data-range-out for="dreamLucidity">3 / 5</output>
+            </div>
+            <p class="modal-note">1 = barely aware · 5 = fully lucid.</p>
+          </div>
+          <div class="field span-2">
+            <span class="field-label" id="moodLabel">How did it feel?</span>
+            <div class="mood-choices" role="radiogroup" aria-labelledby="moodLabel">
+              <label class="mood-choice"><input type="radio" name="mood" value="wonder" checked><span style="--mood-c:#a78bfa">Wonder</span></label>
+              <label class="mood-choice"><input type="radio" name="mood" value="awe"><span style="--mood-c:#67e8f9">Awe</span></label>
+              <label class="mood-choice"><input type="radio" name="mood" value="calm"><span style="--mood-c:#34d399">Calm</span></label>
+              <label class="mood-choice"><input type="radio" name="mood" value="joy"><span style="--mood-c:#fbbf24">Joy</span></label>
+              <label class="mood-choice"><input type="radio" name="mood" value="melancholy"><span style="--mood-c:#818cf8">Melancholy</span></label>
+              <label class="mood-choice"><input type="radio" name="mood" value="unease"><span style="--mood-c:#fb923c">Unease</span></label>
+              <label class="mood-choice"><input type="radio" name="mood" value="fear"><span style="--mood-c:#fb7185">Fear</span></label>
+            </div>
+          </div>
+        </div>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" type="button" data-close-dialog>Cancel</button>
+        <button class="btn btn-primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+          Save dream
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirm dialog -->
+  <dialog class="modal modal-sm" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+    <div class="modal-head">
+      <div>
+        <h2 id="confirmTitle">Release this dream?</h2>
+        <p>This action only affects this browser.</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="small muted" id="confirmMessage">This dream will be removed from your local journal. This cannot be undone.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" type="button" id="confirmCancel">Keep it</button>
+      <button class="btn btn-danger" type="button" id="confirmAccept">Delete dream</button>
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="DreamScape AI — home">
+            <img class="brand-mark" src="assets/icons/logo-mark.svg" alt="" width="38" height="38">
+            <span class="brand-word">DreamScape <b>AI</b></span>
+          </a>
+          <p>A private atelier for the night mind. Record, reveal, and reimagine the stories your sleep is already telling.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="DreamScape on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="DreamScape on X">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>
+            </a>
+            <a href="mailto:hello@dreamscape.ai" aria-label="Email DreamScape AI">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="dream-journal.html">Dream Journal</a></li>
+            <li><a href="analytics.html">Dream Analytics</a></li>
+            <li><a href="gallery.html">Dream Gallery</a></li>
+            <li><a href="story-generator.html">Story Studio</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">Our story</a></li>
+            <li><a href="about.html#recognition">Recognition</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html#support">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col newsletter">
+          <h3>Night dispatches</h3>
+          <p>One letter a month on dreams, memory, and the art of paying attention. No noise.</p>
+          <form class="newsletter-form" data-newsletter>
+            <label class="sr-only" for="newsletterEmail">Email address</label>
+            <input class="input" id="newsletterEmail" type="email" name="email" placeholder="you@nightmail.com" autocomplete="email" required>
+            <button class="btn btn-primary" type="submit" aria-label="Subscribe to night dispatches">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+          <p class="newsletter-note">Privacy first. Unsubscribe in one click.</p>
+        </div>
+      </div>
+      <div class="footer-giant" aria-hidden="true">DreamScape</div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> DreamScape AI. A concept from the near future.</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><span class="footer-signal"><i aria-hidden="true"></i>All systems dreaming</span></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <button class="to-top" type="button" data-to-top aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

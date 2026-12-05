@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="violet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DreamScape AI — Transform Your Dreams Into Stories</title>
+  <meta name="description" content="DreamScape AI is a private atelier for the night mind. Record dreams, uncover hidden patterns, and transform fragments into beautiful stories and art.">
+  <meta name="author" content="DreamScape AI">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="canonical" href="https://dreamscape.ai/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DreamScape AI">
+  <meta property="og:title" content="DreamScape AI — Transform Your Dreams Into Stories">
+  <meta property="og:description" content="A private atelier for the night mind. Record dreams, reveal patterns, and turn fragments into stories and art.">
+  <meta property="og:url" content="https://dreamscape.ai/">
+  <meta property="og:image" content="https://dreamscape.ai/assets/images/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DreamScape AI — Transform Your Dreams Into Stories">
+  <meta name="twitter:description" content="Record dreams, uncover hidden patterns, and transform them into beautiful stories and art.">
+  <meta name="twitter:image" content="https://dreamscape.ai/assets/images/og-cover.png">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/gallery-01.svg">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    /* Set appearance before paint to prevent a flash of the wrong theme. */
+    (function () {
+      try {
+        var theme = localStorage.getItem("dreamscape.theme") || "dark";
+        var accent = localStorage.getItem("dreamscape.accent") || "violet";
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+        document.documentElement.dataset.accent = accent;
+      } catch (e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://dreamscape.ai/#org",
+        "name": "DreamScape AI",
+        "url": "https://dreamscape.ai/",
+        "logo": "https://dreamscape.ai/assets/icons/logo-mark.svg",
+        "description": "A private atelier for the night mind. Record dreams, uncover patterns, and transform them into stories and art.",
+        "sameAs": ["https://www.instagram.com/", "https://x.com/"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dreamscape.ai/#site",
+        "url": "https://dreamscape.ai/",
+        "name": "DreamScape AI",
+        "publisher": { "@id": "https://dreamscape.ai/#org" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my dream journal private?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every dream is stored locally in your own browser. There is no account, no server upload, and no tracking. You can export a JSON copy at any time." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to remember my dreams vividly?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. A colour, a feeling, a single image, or a sentence is enough. DreamScape is designed for fragments and builds meaning over time." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the story generator work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It reads the recurring symbols and emotional tone in your entry, then weaves them through literary structures chosen by genre. You remain the author of the raw material." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Loading screen -->
+  <div class="loader" id="loader" role="status" aria-label="Entering DreamScape AI">
+    <div class="loader-inner">
+      <div class="loader-mark"><img src="assets/icons/logo-mark.svg" alt="" width="76" height="76"></div>
+      <p class="loader-word">DreamScape AI</p>
+      <div class="loader-bar"><span id="loaderBar"></span></div>
+      <p class="loader-count"><span id="loaderPct">0</span>% · entering the dreamscape</p>
+    </div>
+  </div>
+
+  <!-- Atmosphere -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+    <canvas id="starfield"></canvas>
+  </div>
+  <div class="pointer-glow" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="DreamScape AI — home">
+        <img class="brand-mark" src="assets/icons/logo-mark.svg" alt="" width="38" height="38">
+        <span class="brand-word">DreamScape <b>AI</b></span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="dream-journal.html">Journal</a></li>
+          <li><a href="analytics.html">Analytics</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="story-generator.html">Story Studio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-appearance-toggle aria-expanded="false" aria-controls="appearancePanel" aria-label="Customize appearance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.5-1.1 2.5-2.2 0-1.2-.9-2.1-2.1-2.1h-1.1a2 2 0 0 1 0-4h3.2A5.5 5.5 0 0 0 20 7.2C20 4.8 16.4 3 12 3Z"/><circle cx="7.5" cy="10.5" r=".9" fill="currentColor" stroke="none"/><circle cx="10" cy="7.2" r=".9" fill="currentColor" stroke="none"/><circle cx="14" cy="7.2" r=".9" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="dream-journal.html">Start journaling</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile navigation -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="index.html" aria-current="page">Home <span>01</span></a>
+      <a href="dream-journal.html">Dream Journal <span>02</span></a>
+      <a href="analytics.html">Analytics <span>03</span></a>
+      <a href="gallery.html">Gallery <span>04</span></a>
+      <a href="story-generator.html">Story Studio <span>05</span></a>
+      <a href="about.html">About <span>06</span></a>
+      <a href="contact.html">Contact <span>07</span></a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a class="btn btn-primary" href="dream-journal.html">Open your journal</a>
+      <p class="small muted">Private by design. Your dreams never leave this browser.</p>
+    </div>
+  </div>
+
+  <!-- Appearance panel -->
+  <div class="appearance-panel" id="appearancePanel" role="dialog" aria-label="Appearance settings">
+    <div class="appearance-row">
+      <h3>Theme</h3>
+      <div class="theme-options">
+        <button class="theme-option is-active" type="button" data-set-theme="dark" aria-pressed="true"><span class="swatch"></span>Midnight</button>
+        <button class="theme-option" type="button" data-set-theme="light" aria-pressed="false"><span class="swatch"></span>Lumen</button>
+      </div>
+    </div>
+    <div class="appearance-row">
+      <h3>Accent aura</h3>
+      <div class="accent-swatches">
+        <button class="accent-swatch is-active" type="button" data-set-accent="violet" aria-pressed="true" aria-label="Violet aura"></button>
+        <button class="accent-swatch" type="button" data-set-accent="ocean" aria-pressed="false" aria-label="Ocean aura"></button>
+        <button class="accent-swatch" type="button" data-set-accent="rose" aria-pressed="false" aria-label="Rose aura"></button>
+        <button class="accent-swatch" type="button" data-set-accent="jade" aria-pressed="false" aria-label="Jade aura"></button>
+      </div>
+    </div>
+    <p class="appearance-note">Preferences are saved to this browser. DreamScape remembers how you like to dream.</p>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="hero-badge" data-reveal><span class="tag-new">New · 2035</span> Dream-to-story engine, v3</p>
+          <h1 class="hero-title" id="hero-title" data-reveal style="--delay:.06s">
+            <span class="line">Transform your</span>
+            <span class="line">dreams into</span>
+            <span class="line line-serif">stories.</span>
+          </h1>
+          <p class="hero-sub" data-reveal style="--delay:.12s">
+            A private atelier for the night mind. Record what you remember, see the patterns you cannot,
+            and turn fragments into art that feels like it was always yours.
+          </p>
+          <div class="hero-actions" data-reveal style="--delay:.18s">
+            <a class="btn btn-primary btn-lg" href="dream-journal.html">
+              Begin your dream journal
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="story-generator.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9Z"/></svg>
+              Weave a story
+            </a>
+          </div>
+          <div class="hero-proof" data-reveal style="--delay:.24s">
+            <div class="avatars" aria-hidden="true">
+              <span class="avatar">MO</span>
+              <span class="avatar">AL</span>
+              <span class="avatar">JK</span>
+              <span class="avatar">SY</span>
+              <span class="avatar more">+12k</span>
+            </div>
+            <div class="hero-proof-copy">
+              <span class="stars-inline" aria-label="Rated 4.9 out of 5">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg>
+              </span>
+              <small><strong>4.9 / 5</strong> from 12,000 dreamers</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-reveal="scale" style="--delay:.16s">
+          <div class="portal" data-tilt="6">
+            <div class="portal-halo" aria-hidden="true"></div>
+            <div class="portal-glow" aria-hidden="true"></div>
+            <div class="portal-ring" aria-hidden="true"></div>
+            <div class="portal-ring r2" aria-hidden="true"></div>
+            <div class="portal-frame">
+              <img src="assets/images/gallery-01.svg" alt="A luminous violet portal opening between dreamlike trees" width="900" height="1200" fetchpriority="high">
+              <div class="portal-hud">
+                <div class="portal-hud-top">
+                  <span class="hud-chip">Lucid · 04:12</span>
+                  <span class="mono">DS / 001</span>
+                </div>
+                <div class="portal-caption">
+                  <span class="mono">Now dreaming</span>
+                  <h3>The Violet Orchard</h3>
+                  <p>“The trees were full of names I hadn't spoken yet.”</p>
+                  <div class="portal-eq" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="float-chip chip-a">
+              <span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span>
+              <span><strong>Recall +38%</strong><small>this month</small></span>
+            </div>
+            <div class="float-chip chip-b">
+              <span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9Z"/></svg></span>
+              <span><strong>Motif detected</strong><small>ocean · 6 dreams</small></span>
+            </div>
+            <div class="float-chip chip-c">
+              <span class="fc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg></span>
+              <span><strong>Story woven</strong><small>in 12 seconds</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <span class="hero-scroll" aria-hidden="true">Scroll to dream <i></i></span>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Lucid</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Cosmic</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Recurring</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Surreal</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Peaceful</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Nightmare</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Prophetic</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Ethereal</span>
+        </div>
+        <div class="marquee-group">
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Lucid</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Cosmic</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Recurring</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Surreal</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Peaceful</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Nightmare</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Prophetic</span>
+          <span class="marquee-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg>Ethereal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Statistics -->
+    <section class="section-tight" aria-label="DreamScape in numbers">
+      <div class="shell">
+        <div class="stats" data-stagger>
+          <div class="stat">
+            <span class="stat-num" data-count="12400" data-suffix="+">12,400+</span>
+            <span class="stat-label">Dreams captured</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="38000" data-suffix="+">38,000+</span>
+            <span class="stat-label">Stories woven</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="96" data-suffix="%">96%</span>
+            <span class="stat-label">Report better recall</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="4.9" data-decimals="1" data-suffix="/5">4.9/5</span>
+            <span class="stat-label">Dreamer rating</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" aria-labelledby="features-title">
+      <div class="shell">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Why DreamScape</p>
+          <h2 class="display" id="features-title">A studio for the <span class="serif text-gradient">unseen</span> self.</h2>
+          <p class="lede">Most dream apps ask you to log and forget. DreamScape is built for the opposite: to linger, to notice, and to make something beautiful out of the weather inside you.</p>
+        </div>
+
+        <div class="feature-grid" data-stagger>
+          <article class="feature-card wide spotlight">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </span>
+            <h3>Capture the dream before it dissolves</h3>
+            <p>A journal that opens in one breath. Add a title, a mood, a fragment, or nothing but a colour. Autosaved locally, searchable in seconds, and always yours.</p>
+            <div class="feature-visual">
+              <div class="mock-window">
+                <div class="mock-line w40 grad"></div>
+                <div class="mock-line w85"></div>
+                <div class="mock-line w60"></div>
+                <div class="mock-moods" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card half spotlight">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="m7 15 3.5-4 3 2.5L20 7"/></svg>
+            </span>
+            <h3>Patterns hiding in plain sight</h3>
+            <p>Mood maps, recurring symbols and lucidity arcs — analytics that feel like a mirror, not a spreadsheet.</p>
+            <div class="feature-visual">
+              <div class="mock-chart-row">
+                <div class="mini-donut" aria-hidden="true"><span>Dreams</span></div>
+                <div class="mini-legend" aria-hidden="true">
+                  <i style="--c:#8b5cf6">Lucid · 38%</i>
+                  <i style="--c:#06b6d4">Cosmic · 26%</i>
+                  <i style="--c:#ec4899">Surreal · 18%</i>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card spotlight">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            </span>
+            <h3>Dream-to-art, no blank page</h3>
+            <p>Every entry becomes a visual field — a nebula, a horizon, a portal. A gallery of your inner weather, generated as you sleep.</p>
+            <div class="feature-visual">
+              <div class="mini-stack" aria-hidden="true">
+                <img src="assets/images/dream-02.svg" alt="" width="1200" height="800" loading="lazy">
+                <img src="assets/images/gallery-06.svg" alt="" width="900" height="1200" loading="lazy">
+                <img src="assets/images/gallery-07.svg" alt="" width="900" height="1125" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="feature-card spotlight">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M9 7h7M9 11h5"/></svg>
+            </span>
+            <h3>Stories that sound like you</h3>
+            <p>A story studio that keeps your voice and bends the light. Choose a genre, a tone, a length. Leave with something worth reading aloud.</p>
+            <div class="feature-visual">
+              <p class="mock-story">The ocean had been dreaming her back for years. Tonight, it finally succeeded.</p>
+            </div>
+          </article>
+
+          <article class="feature-card spotlight">
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3>Private by design</h3>
+            <p>No account. No upload. No algorithm learning you for someone else. Your dreams live in your browser, and leave only when you export them.</p>
+            <div class="feature-visual">
+              <div class="privacy-visual">
+                <div class="privacy-orbit" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                </div>
+                <p class="small muted" style="margin:0">100% local-first<br>Zero trackers</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section" aria-labelledby="process-title">
+      <div class="shell">
+        <div class="section-head center" data-reveal>
+          <p class="eyebrow">The ritual</p>
+          <h2 class="display" id="process-title">Three steps from sleep to <span class="serif text-gradient">story</span>.</h2>
+          <p class="lede">Designed to take less than two minutes in the morning — and to give you something back for years.</p>
+        </div>
+        <div class="process" data-stagger>
+          <article class="step">
+            <div class="step-top">
+              <span class="step-num">01</span>
+              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+            </div>
+            <h3>Record</h3>
+            <p>Type it, whisper it, or paste a fragment. The journal meets you wherever recall finds you — even if all you have is one strange colour.</p>
+          </article>
+          <article class="step">
+            <div class="step-top">
+              <span class="step-num">02</span>
+              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg></span>
+            </div>
+            <h3>Reveal</h3>
+            <p>Mood maps, recurring symbols, lucidity arcs. Watch the invisible architecture of your nights become something you can actually see.</p>
+          </article>
+          <article class="step">
+            <div class="step-top">
+              <span class="step-num">03</span>
+              <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9Z"/><path d="M19 3v3M17.5 4.5h3"/></svg></span>
+            </div>
+            <h3>Reimagine</h3>
+            <p>Turn any dream into a story, a piece of art, or a page worth keeping. Not analysis for its own sake — meaning you can hold.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured dreams -->
+    <section class="section" aria-labelledby="dreams-title">
+      <div class="shell">
+        <div class="head-row" data-reveal>
+          <div class="section-head">
+            <p class="eyebrow">From the archive</p>
+            <h2 class="display" id="dreams-title">Nights worth <span class="serif text-gradient">keeping</span>.</h2>
+            <p class="lede">A few dreams shared by the community — each one turned into a visual field and a story.</p>
+          </div>
+          <a class="text-link" href="gallery.html">Open the gallery
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="dream-grid" data-stagger>
+          <a class="dream-card" href="gallery.html" aria-label="View The Library Beneath the Sea in the dream gallery">
+            <div class="dream-media">
+              <img src="assets/images/dream-01.svg" alt="A glowing violet portal above a dark dream sea" width="1200" height="800" loading="lazy">
+              <span class="dream-badge">Lucid</span>
+              <span class="dream-time">04:12 AM</span>
+            </div>
+            <div class="dream-body">
+              <h3 class="dream-title">The Library Beneath the Sea</h3>
+              <p class="dream-excerpt">Every book was bound in salt. Tiny silver fish swam between the pages, reading them as they passed.</p>
+              <div class="dream-footer">
+                <span class="dream-author"><span class="avatar">MV</span> Mara V.</span>
+                <span class="dream-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </div>
+          </a>
+          <a class="dream-card" href="gallery.html" aria-label="View Fox in the Neon Rain in the dream gallery">
+            <div class="dream-media">
+              <img src="assets/images/dream-02.svg" alt="A neon fox-shaped glow moving through a surreal landscape" width="1200" height="800" loading="lazy">
+              <span class="dream-badge">Surreal</span>
+              <span class="dream-time">02:47 AM</span>
+            </div>
+            <div class="dream-body">
+              <h3 class="dream-title">Fox in the Neon Rain</h3>
+              <p class="dream-excerpt">A fox made of television static trotted beside me through a city where the rain fell upward.</p>
+              <div class="dream-footer">
+                <span class="dream-author"><span class="avatar">AL</span> Anaïs L.</span>
+                <span class="dream-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </div>
+          </a>
+          <a class="dream-card" href="gallery.html" aria-label="View A Constellation Called Home in the dream gallery">
+            <div class="dream-media">
+              <img src="assets/images/dream-03.svg" alt="An orbital dreamscape of rings and a distant glowing world" width="1200" height="800" loading="lazy">
+              <span class="dream-badge">Cosmic</span>
+              <span class="dream-time">05:03 AM</span>
+            </div>
+            <div class="dream-body">
+              <h3 class="dream-title">A Constellation Called Home</h3>
+              <p class="dream-excerpt">The stars rearranged themselves into the floor plan of a house I had been missing for years.</p>
+              <div class="dream-footer">
+                <span class="dream-author"><span class="avatar">PS</span> Priya S.</span>
+                <span class="dream-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" aria-labelledby="voices-title">
+      <div class="shell">
+        <div class="section-head center" data-reveal>
+          <p class="eyebrow">Dreamer voices</p>
+          <h2 class="display" id="voices-title">What people find when they <span class="serif text-gradient">look inward</span>.</h2>
+        </div>
+        <div class="quote-stage" data-quotes data-reveal="scale">
+          <div class="quote-viewport">
+            <article class="quote-slide is-active" aria-hidden="false">
+              <p class="quote-text">“I have kept journals for twenty years. DreamScape is the first thing that made me feel like my dreams were keeping me.”</p>
+              <div class="quote-person">
+                <span class="avatar" aria-hidden="true">LO</span>
+                <div><strong>Lena Ortiz</strong><small>Illustrator · Lisbon</small></div>
+                <div class="mood-ticker" aria-hidden="true"><span>Lucid</span><span>Ocean</span></div>
+              </div>
+            </article>
+            <article class="quote-slide" aria-hidden="true">
+              <p class="quote-text">“The motif map found a thread I'd been circling for a decade: water, doorways, my mother's kitchen. I cried at a chart. Twice.”</p>
+              <div class="quote-person">
+                <span class="avatar" aria-hidden="true">DO</span>
+                <div><strong>Daniel Okafor</strong><small>Product designer · London</small></div>
+                <div class="mood-ticker" aria-hidden="true"><span>Recurring</span><span>Home</span></div>
+              </div>
+            </article>
+            <article class="quote-slide" aria-hidden="true">
+              <p class="quote-text">“I turned a nightmare into a short story that won a small prize. The studio didn't write it for me — it showed me what I was already trying to say.”</p>
+              <div class="quote-person">
+                <span class="avatar" aria-hidden="true">YT</span>
+                <div><strong>Yuki Tanaka</strong><small>Writer · Kyoto</small></div>
+                <div class="mood-ticker" aria-hidden="true"><span>Nightmare</span><span>Alchemy</span></div>
+              </div>
+            </article>
+            <article class="quote-slide" aria-hidden="true">
+              <p class="quote-text">“It feels less like an app and more like a room in my head I didn't know was there. The art is unreasonably beautiful.”</p>
+              <div class="quote-person">
+                <span class="avatar" aria-hidden="true">SM</span>
+                <div><strong>Sofia Marchetti</strong><small>Film composer · Milan</small></div>
+                <div class="mood-ticker" aria-hidden="true"><span>Ethereal</span><span>Sound</span></div>
+              </div>
+            </article>
+          </div>
+          <div class="quote-controls">
+            <div class="quote-dots" role="group" aria-label="Choose a testimonial">
+              <button class="quote-dot is-active" type="button" aria-label="Testimonial 1" aria-current="true"></button>
+              <button class="quote-dot" type="button" aria-label="Testimonial 2" aria-current="false"></button>
+              <button class="quote-dot" type="button" aria-label="Testimonial 3" aria-current="false"></button>
+              <button class="quote-dot" type="button" aria-label="Testimonial 4" aria-current="false"></button>
+            </div>
+            <div class="quote-arrows">
+              <button class="icon-btn" type="button" data-quote-prev aria-label="Previous testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+              <button class="icon-btn" type="button" data-quote-next aria-label="Next testimonial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" aria-labelledby="faq-title">
+      <div class="shell">
+        <div class="section-head center" data-reveal>
+          <p class="eyebrow">Honest answers</p>
+          <h2 class="display" id="faq-title">Questions from the <span class="serif text-gradient">threshold</span>.</h2>
+        </div>
+        <div class="faq" data-stagger>
+          <div class="faq-item">
+            <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-1">Is my dream journal private?
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="faq-a" id="faq-a-1" aria-hidden="true" inert>
+              <div class="faq-a-inner"><p>Completely. Every dream is stored in your own browser using local storage. There is no account, no server upload, no analytics script watching what you write. You can export a JSON copy or erase everything at any time by clearing your browser data.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-2">Do I need to remember my dreams vividly?
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="faq-a" id="faq-a-2" aria-hidden="true" inert>
+              <div class="faq-a-inner"><p>No. A colour, a feeling, one image, or a single sentence is enough. DreamScape is designed for fragments. Meaning accumulates across entries — often the smallest detail becomes the thread that ties a month together.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-3">How does the story generator actually work?
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="faq-a" id="faq-a-3" aria-hidden="true" inert>
+              <div class="faq-a-inner"><p>It reads the recurring symbols and emotional tone in your entry, then weaves them through literary structures chosen by genre — cosmic, gothic, folkloric, noir, romantic. It is a collaboration, not a replacement. You supply the truth; the studio supplies the architecture.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-4">Can I export my dreams and stories?
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="faq-a" id="faq-a-4" aria-hidden="true" inert>
+              <div class="faq-a-inner"><p>Yes. Your full journal exports as a structured JSON file from the analytics page, and every generated story can be copied to your clipboard or downloaded as a text file. The artwork is lightweight SVG — yours to keep.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-5">Does DreamScape cost anything?
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="faq-a" id="faq-a-5" aria-hidden="true" inert>
+              <div class="faq-a-inner"><p>This edition is a self-contained concept: open it, use it, and everything stays on your device. There is no subscription, no paywall, and no upsell waiting at the end of your first dream.</p></div>
+            </div>
+          </div>
+          <div class="faq-item">
+            <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-6">Do I need to be a lucid dreamer?
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </button></h3>
+            <div class="faq-a" id="faq-a-6" aria-hidden="true" inert>
+              <div class="faq-a-inner"><p>Not at all. Lucidity is one dimension the journal tracks, not a requirement. Most members begin with ordinary recall and discover, after a few weeks, that their dreams have simply become easier to meet.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="shell">
+        <div class="cta-band" data-reveal="scale">
+          <p class="eyebrow" style="position:relative;z-index:1">Your night self is waiting</p>
+          <h2 id="cta-title">The next dream is already <span class="serif text-gradient">on its way</span>.</h2>
+          <p>Keep it before morning takes it. One journal, one story studio, one gallery of your inner world — all private, all yours.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="dream-journal.html">Begin your dream journal
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="analytics.html">See the analytics</a>
+          </div>
+          <div class="cta-micro">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>No account</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>No tracking</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>Stored on this device</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="DreamScape AI — home">
+            <img class="brand-mark" src="assets/icons/logo-mark.svg" alt="" width="38" height="38">
+            <span class="brand-word">DreamScape <b>AI</b></span>
+          </a>
+          <p>A private atelier for the night mind. Record, reveal, and reimagine the stories your sleep is already telling.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="DreamScape on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="DreamScape on X">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>
+            </a>
+            <a href="mailto:hello@dreamscape.ai" aria-label="Email DreamScape AI">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="dream-journal.html">Dream Journal</a></li>
+            <li><a href="analytics.html">Dream Analytics</a></li>
+            <li><a href="gallery.html">Dream Gallery</a></li>
+            <li><a href="story-generator.html">Story Studio</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="about.html">Our story</a></li>
+            <li><a href="about.html#recognition">Recognition</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="contact.html#support">Support</a></li>
+          </ul>
+        </div>
+        <div class="footer-col newsletter">
+          <h3>Night dispatches</h3>
+          <p>One letter a month on dreams, memory, and the art of paying attention. No noise.</p>
+          <form class="newsletter-form" data-newsletter>
+            <label class="sr-only" for="newsletterEmail">Email address</label>
+            <input class="input" id="newsletterEmail" type="email" name="email" placeholder="you@nightmail.com" autocomplete="email" required>
+            <button class="btn btn-primary" type="submit" aria-label="Subscribe to night dispatches">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+          <p class="newsletter-note">Privacy first. Unsubscribe in one click.</p>
+        </div>
+      </div>
+      <div class="footer-giant" aria-hidden="true">DreamScape</div>
+      <div class="footer-bottom">
+        <p>© <span data-year>2026</span> DreamScape AI. A concept from the near future.</p>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><span class="footer-signal"><i aria-hidden="true"></i>All systems dreaming</span></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <button class="to-top" type="button" data-to-top aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </button>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
